@@ -1,0 +1,124 @@
+<analysis>**original_problem_statement**: 
+Build NXT8.pro, a multi-language corporate AI platform that automates routine tasks using an ecosystem of AI agents.
+PRODUCT REQUIREMENTS: 
+- 8 public AI agents (Zeus, Socrates, Plutus, Hermes, Themis, Athena, Aphrodite, Astrea).
+- Support for 8 languages (English, Russian, Spanish, French, German, Chinese, Japanese, Arabic) with English as the default.
+- Voice assistants (Speech-to-Text and Text-to-Speech).
+- Monetization system with tiered pricing: Start (), Voice (8), Manager (8), Boss (8), Owner (8).
+- Hierarchy and Company structure: Boss, Managers, and Employees with different access levels.
+- Specific terminal-style dark UI with live charts, glowing effects, and animations.
+
+**User's preferred language**: Russian (ru)
+INSTRUCT NEXT AGENT: You MUST automatically detect the user's primary language from their messages and INSTRUCT the next agent to respond in the user's preferred language only. **(RESPOND IN RUSSIAN ONLY)**
+
+**what currently exists?** 
+A fully functional FastAPI (backend) + MongoDB and React (frontend) application for NXT8.pro. It features 8 AI agents, a custom terminal-style dark UI, tiered pricing structure, an interactive task details panel, and a recently added interactive Voice Mentor with STT/TTS via a pulsing FAB. Guest mode is enabled for basic UI testing.
+
+**Last working item**: 
+    - Last item agent was working: Fixing 4 UI/UX issues reported by the user via a screenshot. Moved header avatars to the left to unblock the burger menu, added top spacing so the header doesn't overlap text, removed white data points from the chart animation, and removed authentication requirements for guest mode task creation and chat.
+    - Status: USER VERIFICATION PENDING
+    - Agent Testing Done: Y
+    - Which testing method agent to use? screenshot tool / curl
+    - User Testing Done: N
+
+**All Pending/In progress Issue list**: 
+None.
+
+**In progress Task List**: 
+None.
+
+**Upcoming and Future Tasks**
+    Upcoming Tasks:
+    - P0: Frontend Implementation for Hierarchy Phase 2: Create UI for role-based registration (selecting Business Type -> creating Company -> getting Invite Code) and a Boss Dashboard to manage the team and view company-wide stats.
+    - P1: Implement multi-language support (8 languages: English, Russian, Spanish, French, German, Chinese, Japanese, Arabic) across the UI and AI system prompts.
+    - P1: Real calculation of the AI-Index based on actual user activity (currently mocked/randomized).
+    - P2: Refactoring: Split  into smaller tab-specific components to improve maintainability. This file is growing excessively large.
+    
+    Future Tasks:
+    - P2: Integrate Stripe for subscription tiers (Start , Voice 8, Manager 8, Boss 8, Owner 8). 
+    - P2: Implement Document Embedding and Vector Search capabilities (Knowledge Base integration).
+    - P2: MAP tab — workflow visualization.
+    - P2: CRM Integrations (AmoCRM, Bitrix24, 1C, Salesforce).
+
+**Completed work in this session**
+- Voice Mentor feature: Pulsing blue microphone FAB added to the bottom-right corner. (DONE)
+- Implemented  backend endpoint. (DONE)
+- Integrated STT (Whisper) and TTS (Fish Audio) for the Voice Mentor dialog. (DONE)
+- Shifted header avatars left to prevent blocking the burger menu. (DONE)
+- Increased header top spacing to prevent overlapping the AI_INDEX text. (DONE)
+- Removed white data points from the chart line. (DONE)
+- Removed login restrictions for task creation and basic chat to allow better test version UX. (DONE)
+
+**Earlier issues found/mentioned but not fixed**
+None.
+
+**Known issue recurrence from previous fork**
+- Stack Pivot Context: A much earlier fork attempted to use Supabase + Edge Functions. This is strictly a **FastAPI + MongoDB** stack. Do NOT use Supabase.
+- Status: RESOLVED (Just a strict warning for future context).
+
+**Code Architecture**
+
+
+**Key Technical Concepts**
+FastAPI, MongoDB (Motor), React, Tailwind CSS, Chart.js, JWT Authentication, OpenRouter API (Claude Sonnet 4.5), OpenAI Whisper (STT), Fish Audio (TTS), Custom Responsive UI with CSS Animations.
+
+**key DB schema**
+  - users: 
+  - companies: 
+  - tasks: 
+  - chat_messages: 
+
+**changes in tech stack**
+- None.
+
+**All files of reference**
+  -  (Added Voice Mentor FAB, disabled auth blocks for demo usage, updated chart config).
+  -  (Added Voice Mentor animations , , and fixed header avatar  margins).
+  -  (Added  endpoint).
+  -  (Verified z-index and positioning).
+
+**Areas that need refactoring**
+-  is nearing 1000 lines long and highly complex. It MUST be refactored into smaller tab components before adding heavy frontend logic like the Hierarchy phase.
+
+**key api endpoints**
+  - 
+  - 
+  -  & 
+  - 
+  -  (New)
+
+**Critical Info for New Agent**
+- **Mobile Design Strictness**: Maintain the specific terminal-style dark UI for mobile inside . Do not override this with generic Shadcn layouts.
+- **Database Rule**: Always use MongoDB via Motor. Always exclude  from JSON responses.
+- **Integrations**: If approaching Stripe (Payments), Multi-language mapping, or CRM integrations, you MUST use  first.
+
+**documents and test reports created in this job**
+  -  (100% pass for Voice Mentor frontend and backend interactions)
+  -  (Updated with latest completed UI fixes and Voice Mentor feature)
+
+**Last 10 User Messages and any pending HUMAN messages** 
+ - Please use ask_human tool and confirm your plan now. -> Agent requested approval.
+ - в правом углу нижнего меню нужно добавить маленькую пульсирующую синим цветом иконку микрофона вызывающую голосового ментора помощника... -> Agent successfully implemented the pulsing Voice Mentor FAB with name recognition and STT/TTS.
+ - (Image Upload) смотри шапку. кружочки загораживают полоски бургера,сдвинь их левее. шапка за гораживает половину верхней строчки текста... -> Agent implemented the requested 4 UI fixes, removing white dots from charts, unblocking header elements, and removing demo auth walls. (COMPLETED - USER VERIFICATION PENDING)
+
+**Project Health Check:**
+- Mocked: AI-Index history calculation and Notifications are currently mocked data. MOCK_TEAM is used for demoing task executors.
+- Broken: None.
+
+**3rd Party Integrations**
+ - OpenRouter (LLM Routing) — requires User API Key
+ - Fish Audio (TTS) — requires User API Key
+ - OpenAI Whisper (STT) — uses Emergent LLM Key
+ - Stripe (Payments) — requires User API Key (Pending implementation)
+
+**Testing status**
+  - Testing agent used after significant changes: YES ( was run and passed for Voice Mentor)
+  - Troubleshoot agent used after agent stuck in loop: NO
+  - Test files created: None
+  - Known regressions: None
+
+**Credentials to test flow:**
+Check  (admin@nxt8.pro / buro8).
+
+**What agent forgot to execute**
+Nothing. All tasks requested by the user were addressed and verified via screenshots and curl testing.</analysis>
